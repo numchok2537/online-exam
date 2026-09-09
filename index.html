@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ระบบสอบออนไลน์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">ระบบสอบออนไลน์</span>
+</header>
+
+<main class="app">
+
+  <section id="screen-login" class="screen">
+    <div class="card narrow">
+      <h2>เข้าสู่ระบบสอบ</h2>
+      <form id="login-form">
+        <label>ชื่อ-สกุล <input id="f-name" type="text" required autocomplete="name"></label>
+        <label>ชั้น <input id="f-class" type="text" required placeholder="เช่น ปวช.1/1"></label>
+        <label>เลขที่ <input id="f-number" type="text" required inputmode="numeric"></label>
+        <button type="submit" class="btn btn-primary">ต่อไป</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-subject" class="screen">
+    <div class="card">
+      <h2>เลือกวิชาที่จะสอบ</h2>
+      <div id="subject-list" class="subject-grid"></div>
+    </div>
+  </section>
+
+  <section id="screen-instructions" class="screen">
+    <div class="card narrow">
+      <h2 id="inst-subject-name"></h2>
+      <p class="muted" id="inst-topic"></p>
+      <ul class="inst-meta">
+        <li>จำนวนข้อสอบ: <b id="inst-count"></b> ข้อ</li>
+        <li>เวลาที่ใช้สอบ: <b id="inst-time"></b> นาที</li>
+      </ul>
+      <div class="inst-rules">
+        <p><b>คำชี้แจง</b></p>
+        <ul>
+          <li>เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียวในแต่ละข้อ</li>
+          <li>สามารถย้อนกลับไปแก้ไขคำตอบข้อก่อนหน้าได้ก่อนกดส่งข้อสอบ</li>
+          <li>ระบบจะส่งคำตอบให้อัตโนมัติเมื่อหมดเวลา</li>
+          <li>อย่ารีเฟรชหรือปิดหน้านี้ระหว่างทำข้อสอบ ระบบจะเตือนก่อนออกจากหน้า</li>
+        </ul>
+      </div>
+      <p class="student-line">ผู้เข้าสอบ: <span id="inst-student"></span></p>
+      <div class="row-buttons">
+        <button id="btn-back-subject" type="button" class="btn btn-ghost">ย้อนกลับ</button>
+        <button id="btn-start-exam" type="button" class="btn btn-primary">เริ่มทำข้อสอบ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-exam" class="screen">
+    <div class="exam-header">
+      <span id="exam-subject-name" class="exam-subject-name"></span>
+      <span id="exam-progress" class="exam-progress"></span>
+      <span id="exam-timer" class="exam-timer">--:--</span>
+    </div>
+
+    <div id="status-grid" class="status-grid"></div>
+
+    <div class="card exam-body">
+      <p id="exam-question" class="exam-question"></p>
+      <div id="exam-choices" class="choices"></div>
+      <button id="btn-flag" type="button" class="btn btn-flag"></button>
+    </div>
+
+    <div class="exam-nav">
+      <button id="btn-prev" type="button" class="btn btn-ghost">‹ ก่อนหน้า</button>
+      <button id="btn-next" type="button" class="btn btn-primary">ถัดไป ›</button>
+      <button id="btn-submit" type="button" class="btn btn-danger" hidden>ส่งข้อสอบ</button>
+    </div>
+  </section>
+
+  <section id="screen-results" class="screen">
+    <div class="card narrow center">
+      <h2>ผลการสอบ</h2>
+      <p id="result-meta" class="muted"></p>
+      <div class="result-score" id="result-score"></div>
+      <div class="result-percentage" id="result-percentage"></div>
+      <div id="result-status" class="result-status"></div>
+      <p id="result-sync-note" class="muted small"></p>
+      <div class="row-buttons">
+        <button id="btn-download-result" type="button" class="btn btn-ghost">ดาวน์โหลดผลสอบ (CSV)</button>
+        <button id="btn-another-subject" type="button" class="btn btn-primary">สอบวิชาอื่นต่อ</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="confirm-modal">
+  <p id="confirm-text"></p>
+  <div class="row-buttons">
+    <button id="confirm-cancel" type="button" class="btn btn-ghost">ยกเลิก</button>
+    <button id="confirm-ok" type="button" class="btn btn-danger">ยืนยันส่งข้อสอบ</button>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

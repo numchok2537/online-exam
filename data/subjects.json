@@ -1,0 +1,18 @@
+[
+  {
+    "id": "graphic",
+    "name": "การใช้โปรแกรมคอมพิวเตอร์กราฟิก",
+    "topic": "Adobe Photoshop และ Canva",
+    "file": "data/graphic.json",
+    "timeLimitMinutes": 40,
+    "passPercent": 50
+  },
+  {
+    "id": "network",
+    "name": "เครือข่ายคอมพิวเตอร์",
+    "topic": "อุปกรณ์เครือข่าย, IP Address, โปรโตคอล, การแก้ปัญหาเบื้องต้น",
+    "file": "data/network.json",
+    "timeLimitMinutes": 40,
+    "passPercent": 50
+  }
+]
