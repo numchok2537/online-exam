@@ -18,6 +18,7 @@ The teacher's original ask (in Discord) was a full exam-platform spec: teacher-s
 
 ## Structure
 
+- `teacher.html` + `js/teacher.js` + `css/teacher.css` — live dashboard (polls every 6s) reading from the same Google Apps Script endpoint via its `doGet`: per-subject summary cards (average raw score, average converted score, average %, pass rate) plus a full results table sorted newest-first. Each subject also carries a `maxPoints` in `data/subjects.json` (both currently 20, i.e. the 40-item exams convert to a 20-point score — `convertedScore = score/total*maxPoints`, computed client-side at submit and shown on the student's own result screen too, not just the dashboard). Needs the same `CONFIG.SHEET_WEBHOOK_URL` as the student app — shows a setup-needed message if blank.
 - `index.html` — all five screens (`login`, `subject`, `instructions`, `exam`, `results`) as `<section class="screen">`, toggled via `.active`. A `<dialog>` handles the submit confirmation.
 - `data/subjects.json` — subject list: id, name, topic, path to its question file, time limit, pass percentage. Add a subject by adding an entry here plus a matching `data/<id>.json`.
 - `data/graphic.json`, `data/network.json` — question arrays: `{id, question, choices: [4 strings], answer: 0-3 index}`. Parsed from the teacher's Word exam files (which used two different layouts — see below) with one-off Python scripts, not committed to the repo.

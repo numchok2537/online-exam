@@ -113,6 +113,7 @@ async function beginExam(subj) {
     subjectId: subj.id,
     subjectName: subj.name,
     passPercent: subj.passPercent,
+    maxPoints: subj.maxPoints,
     questions,
     answers: {},
     flagged: {},
@@ -288,6 +289,8 @@ async function submitExam(auto) {
   const passed = percentage >= state.passPercent;
   const durationMinutes = Math.round((Date.now() - state.startTime) / 60000);
   const flaggedCount = Object.values(state.flagged).filter(Boolean).length;
+  const maxPoints = state.maxPoints || total;
+  const convertedScore = Math.round((score / total) * maxPoints * 10) / 10;
 
   const payload = {
     timestamp: new Date().toISOString(),
@@ -298,6 +301,8 @@ async function submitExam(auto) {
     subjectName: state.subjectName,
     score,
     total,
+    maxPoints,
+    convertedScore,
     percentage,
     passed,
     flaggedCount,
@@ -308,7 +313,7 @@ async function submitExam(auto) {
 
   clearSession();
 
-  el("result-score").textContent = `${score} / ${total}`;
+  el("result-score").textContent = `${score} / ${total} ข้อ  (${convertedScore} / ${maxPoints} คะแนน)`;
   el("result-percentage").textContent = `${percentage}%`;
   el("result-status").textContent = passed ? "ผ่าน" : "ไม่ผ่าน";
   el("result-status").className = passed ? "pass" : "fail";

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แดชบอร์ดครู — ผลสอบออนไลน์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">แดชบอร์ดครู — ผลสอบออนไลน์</span>
+</header>
+
+<main class="app wide">
+
+  <div id="not-configured" class="card" hidden>
+    <h2>ยังไม่ได้ตั้งค่า Google Sheet</h2>
+    <p>ทำตามขั้นตอนในไฟล์ <code>apps-script/README.md</code> แล้ววาง URL ลงใน <code>js/config.js</code> ก่อนครับ หน้านี้จะเริ่มแสดงผลได้ทันทีที่มีคนส่งข้อสอบเข้ามา</p>
+  </div>
+
+  <div id="dashboard" hidden>
+    <div class="dash-toolbar">
+      <span id="last-updated" class="muted small"></span>
+      <button id="btn-refresh" type="button" class="btn btn-ghost">รีเฟรชตอนนี้</button>
+    </div>
+
+    <div id="subject-summaries" class="summary-grid"></div>
+
+    <div class="card">
+      <h2>รายชื่อผู้เข้าสอบ (ล่าสุดก่อน)</h2>
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>เวลาส่ง</th>
+              <th>ชื่อ-สกุล</th>
+              <th>ชั้น</th>
+              <th>เลขที่</th>
+              <th>วิชา</th>
+              <th>คะแนน (ข้อ)</th>
+              <th>คะแนน</th>
+              <th>ร้อยละ</th>
+              <th>ผล</th>
+              <th>สลับแท็บ</th>
+              <th>เวลาที่ใช้</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>
