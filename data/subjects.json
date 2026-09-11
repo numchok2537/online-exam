@@ -16,5 +16,14 @@
     "timeLimitMinutes": 40,
     "passPercent": 50,
     "maxPoints": 20
+  },
+  {
+    "id": "digital",
+    "name": "การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ",
+    "topic": "อุปกรณ์ดิจิทัล, อินเทอร์เน็ต, โปรแกรมสำนักงาน, ความปลอดภัยไซเบอร์, AI เบื้องต้น",
+    "file": "data/digital.json",
+    "timeLimitMinutes": 60,
+    "passPercent": 50,
+    "maxPoints": 30
   }
 ]

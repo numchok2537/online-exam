@@ -2,7 +2,7 @@
 
 ## What this is
 
-An online multiple-choice exam app for ปวช. computer-technician students at วิทยาลัยเทคนิคนครสวรรค์, built for two subjects sat on 2026-09-09: การใช้โปรแกรมคอมพิวเตอร์กราฟิก (Photoshop/Canva, 40 items) and เครือข่ายคอมพิวเตอร์ (networking, 40 items). Separate project from `worksheet`, `fitness-app`, and `lesson-plan-generator` — no shared code.
+An online multiple-choice exam app for ปวช. computer-technician students at วิทยาลัยเทคนิคนครสวรรค์, built for subjects sat on 2026-09-09: การใช้โปรแกรมคอมพิวเตอร์กราฟิก (Photoshop/Canva, 40 items), เครือข่ายคอมพิวเตอร์ (networking, 40 items), and การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ (digital literacy/AI basics, 60 items, added 2026-09-11). Separate project from `worksheet`, `fitness-app`, and `lesson-plan-generator` — no shared code.
 
 Plain static site, no build step, no backend framework — but unlike the other projects, results need to reach the teacher from every student's device, so it optionally POSTs each result to a Google Sheet via a Google Apps Script web app (see `apps-script/README.md`). Without that configured, students just download their own result as a CSV instead — the exam itself always works with zero setup.
 
@@ -21,7 +21,7 @@ The teacher's original ask (in Discord) was a full exam-platform spec: teacher-s
 - `teacher.html` + `js/teacher.js` + `css/teacher.css` — live dashboard (polls every 6s) reading from the same Google Apps Script endpoint via its `doGet`: per-subject summary cards (average raw score, average converted score, average %, pass rate) plus a full results table sorted newest-first. Each subject also carries a `maxPoints` in `data/subjects.json` (both currently 20, i.e. the 40-item exams convert to a 20-point score — `convertedScore = score/total*maxPoints`, computed client-side at submit and shown on the student's own result screen too, not just the dashboard). Needs the same `CONFIG.SHEET_WEBHOOK_URL` as the student app — shows a setup-needed message if blank.
 - `index.html` — all five screens (`login`, `subject`, `instructions`, `exam`, `results`) as `<section class="screen">`, toggled via `.active`. A `<dialog>` handles the submit confirmation.
 - `data/subjects.json` — subject list: id, name, topic, path to its question file, time limit, pass percentage. Add a subject by adding an entry here plus a matching `data/<id>.json`.
-- `data/graphic.json`, `data/network.json` — question arrays: `{id, question, choices: [4 strings], answer: 0-3 index}`. Parsed from the teacher's Word exam files (which used two different layouts — see below) with one-off Python scripts, not committed to the repo.
+- `data/graphic.json`, `data/network.json`, `data/digital.json` — question arrays: `{id, question, choices: [4 strings], answer: 0-3 index}`. Parsed from the teacher's Word exam files (which used two different layouts — see below) with one-off Python scripts, not committed to the repo.
 - `js/config.js` — `CONFIG.SHEET_WEBHOOK_URL`, blank by default. Only file the teacher needs to touch to wire up the Google Sheet.
 - `js/sheets.js` — `sendResultToSheet()` (fire-and-forget POST, `mode: "no-cors"` since Apps Script's CORS response isn't readable anyway), plus the CSV-download fallback.
 - `js/app.js` — the whole state machine: session persistence (`localStorage`, resumable across refresh), timer, question rendering, status grid, scoring, submit flow.
