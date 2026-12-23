@@ -37,6 +37,10 @@ function loadSession() {
 
 /* ---------------- login ---------------- */
 
+function getUrlSubjectId() {
+  return new URLSearchParams(window.location.search).get("subject");
+}
+
 function initLogin() {
   el("login-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -47,6 +51,12 @@ function initLogin() {
     };
     if (!student.name || !student.className || !student.number) return;
     sessionStorage.setItem("student", JSON.stringify(student));
+    const urlSubjectId = getUrlSubjectId();
+    const direct = urlSubjectId && subjects.find((s) => s.id === urlSubjectId && s._questionCount > 0);
+    if (direct) {
+      startInstructions(direct);
+      return;
+    }
     renderSubjectList();
     showScreen("subject");
   });

@@ -25,5 +25,23 @@
     "timeLimitMinutes": 60,
     "passPercent": 50,
     "maxPoints": 30
+  },
+  {
+    "id": "html-pretest",
+    "name": "แบบทดสอบก่อนเรียน: พื้นฐานภาษา HTML",
+    "topic": "21901-2002 การสร้างเว็บไซต์ | หน่วยที่ 3 พื้นฐานภาษา HTML",
+    "file": "data/html-pretest.json",
+    "timeLimitMinutes": 15,
+    "passPercent": 60,
+    "maxPoints": 10
+  },
+  {
+    "id": "html-posttest",
+    "name": "แบบทดสอบหลังเรียน: พื้นฐานภาษา HTML",
+    "topic": "21901-2002 การสร้างเว็บไซต์ | หน่วยที่ 3 พื้นฐานภาษา HTML",
+    "file": "data/html-posttest.json",
+    "timeLimitMinutes": 15,
+    "passPercent": 60,
+    "maxPoints": 10
   }
 ]

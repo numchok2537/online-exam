@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "question": "HTML ย่อมาจากอะไร",
+    "choices": [
+      "Hyper Transfer Markup Language",
+      "HyperText Markup Language",
+      "High Text Making Language",
+      "Home Tool Markup Language"
+    ],
+    "answer": 1,
+    "level": "ง่าย"
+  },
+  {
+    "id": 2,
+    "question": "HTML ใช้สำหรับทำอะไรเป็นหลัก",
+    "choices": [
+      "ประมวลผลข้อมูลทางคณิตศาสตร์",
+      "สร้างโครงสร้างของหน้าเว็บไซต์",
+      "จัดการฐานข้อมูล",
+      "ควบคุมฮาร์ดแวร์คอมพิวเตอร์"
+    ],
+    "answer": 1,
+    "level": "ง่าย"
+  },
+  {
+    "id": 3,
+    "question": "แท็กใดใช้ระบุจุดเริ่มต้นและสิ้นสุดของเอกสาร HTML ทั้งหมด",
+    "choices": ["<body>", "<head>", "<html>", "<title>"],
+    "answer": 2,
+    "level": "ปานกลาง"
+  },
+  {
+    "id": 4,
+    "question": "ส่วนใดของเอกสาร HTML ใช้แสดงเนื้อหาที่ปรากฏบนหน้าเว็บ",
+    "choices": ["<head>", "<body>", "<meta>", "<title>"],
+    "answer": 1,
+    "level": "ปานกลาง"
+  },
+  {
+    "id": 5,
+    "question": "โปรแกรมใดต่อไปนี้สามารถใช้เขียนโค้ด HTML ได้",
+    "choices": ["Photoshop", "Visual Studio Code", "Excel", "PowerPoint"],
+    "answer": 1,
+    "level": "ง่าย"
+  },
+  {
+    "id": 6,
+    "question": "การกำหนดสีพื้นหลังด้วยรหัส HEX จะขึ้นต้นด้วยสัญลักษณ์ใด",
+    "choices": ["@", "#", "&", "%"],
+    "answer": 1,
+    "level": "ง่าย"
+  },
+  {
+    "id": 7,
+    "question": "ไฟล์ HTML ควรบันทึกด้วยนามสกุลใด",
+    "choices": [".txt", ".docx", ".html", ".exe"],
+    "answer": 2,
+    "level": "ง่าย"
+  },
+  {
+    "id": 8,
+    "question": "แท็กใดใช้สำหรับแทรกรูปภาพในหน้าเว็บ",
+    "choices": ["<img>", "<pic>", "<photo>", "<src>"],
+    "answer": 0,
+    "level": "ปานกลาง"
+  },
+  {
+    "id": 9,
+    "question": "หลังจากเขียนและบันทึกไฟล์ HTML แล้ว ควรทดสอบผลลัพธ์ด้วยวิธีใด",
+    "choices": [
+      "เปิดไฟล์ด้วยเว็บเบราว์เซอร์",
+      "พิมพ์ออกทางเครื่องพิมพ์",
+      "ส่งไฟล์ทางอีเมล",
+      "บีบอัดไฟล์เป็น .zip"
+    ],
+    "answer": 0,
+    "level": "ง่าย"
+  },
+  {
+    "id": 10,
+    "question": "ข้อใดคือมาตรฐานเวอร์ชันล่าสุดของ HTML ที่ใช้ในปัจจุบัน",
+    "choices": ["HTML2", "HTML5", "HTML Script", "HTML Pro"],
+    "answer": 1,
+    "level": "ง่าย"
+  }
+]
